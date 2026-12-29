@@ -9,4 +9,4 @@ WORKDIR /app/fc
 RUN npm install --omit=dev
 ENV NODE_ENV=production PORT=3000
 EXPOSE 3000
-CMD ["npm","start"]
+CMD npm start 2>&1 | tee /tmp/log; grep -E "^error|Error:|code:|severity:" /tmp/log
